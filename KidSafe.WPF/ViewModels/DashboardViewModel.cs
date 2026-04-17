@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using KidSafe.WPF.Domain.Interfaces;
 using Serilog;
+using AppEntity = KidSafe.WPF.Domain.Entities.App;
 
 namespace KidSafe.WPF.ViewModels;
 
@@ -15,16 +16,16 @@ public partial class DashboardViewModel : ViewModelBase
     private readonly IAppRepository _appRepository;
     
     [ObservableProperty]
-    private int _todayTotalMinutes;
+    private int todayTotalMinutes;
     
     [ObservableProperty]
-    private int _weekTotalMinutes;
+    private int weekTotalMinutes;
     
     [ObservableProperty]
-    private ObservableCollection<AppUsageSummary> _topApps = new();
+    private ObservableCollection<AppUsageSummary> topApps = new();
     
     [ObservableProperty]
-    private ObservableCollection<UsageSessionDisplay> _recentSessions = new();
+    private ObservableCollection<UsageSessionDisplay> recentSessions = new();
 
     public DashboardViewModel(
         IUsageTrackerService usageTracker,

@@ -1,4 +1,4 @@
-using KidSafe.WPF.Domain.Entities;
+using AppEntity = KidSafe.WPF.Domain.Entities.App;
 
 namespace KidSafe.WPF.Domain.Interfaces;
 
@@ -7,12 +7,12 @@ namespace KidSafe.WPF.Domain.Interfaces;
 /// </summary>
 public interface IAppRepository
 {
-    Task<App?> GetByIdAsync(int id);
-    Task<App?> GetByProcessNameAsync(string processName);
-    Task<IEnumerable<App>> GetAllAsync();
-    Task<IEnumerable<App>> GetMonitoredAppsAsync();
-    Task<App> AddAsync(App app);
-    Task UpdateAsync(App app);
+    Task<AppEntity?> GetByIdAsync(int id);
+    Task<AppEntity?> GetByProcessNameAsync(string processName);
+    Task<IEnumerable<AppEntity>> GetAllAsync();
+    Task<IEnumerable<AppEntity>> GetMonitoredAppsAsync();
+    Task<AppEntity> AddAsync(AppEntity app);
+    Task UpdateAsync(AppEntity app);
     Task DeleteAsync(int id);
     Task<bool> ExistsAsync(string processName);
 }

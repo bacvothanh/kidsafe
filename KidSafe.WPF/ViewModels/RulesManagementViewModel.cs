@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using KidSafe.WPF.Domain.Entities;
 using KidSafe.WPF.Domain.Interfaces;
 using Serilog;
+using AppEntity = KidSafe.WPF.Domain.Entities.App;
 
 namespace KidSafe.WPF.ViewModels;
 
@@ -16,25 +17,25 @@ public partial class RulesManagementViewModel : ViewModelBase
     private readonly IAppRepository _appRepository;
     
     [ObservableProperty]
-    private ObservableCollection<RuleDisplay> _rules = new();
+    private ObservableCollection<RuleDisplay> rules = new();
     
     [ObservableProperty]
-    private ObservableCollection<AppDisplay> _availableApps = new();
+    private ObservableCollection<AppDisplay> availableApps = new();
     
     [ObservableProperty]
-    private RuleDisplay? _selectedRule;
+    private RuleDisplay? selectedRule;
     
     [ObservableProperty]
-    private int? _selectedAppId;
+    private int? selectedAppId;
     
     [ObservableProperty]
-    private int _dailyLimitMinutes;
+    private int dailyLimitMinutes;
     
     [ObservableProperty]
-    private int _weeklyLimitMinutes;
+    private int weeklyLimitMinutes;
     
     [ObservableProperty]
-    private int _warningThresholdPercent = 80;
+    private int warningThresholdPercent = 80;
 
     public RulesManagementViewModel(
         IAppRuleRepository ruleRepository,
@@ -196,19 +197,19 @@ public partial class RuleDisplay : ObservableObject
     public int? AppId { get; set; }
     
     [ObservableProperty]
-    private string _appName = string.Empty;
+    private string appName = string.Empty;
     
     [ObservableProperty]
-    private int _dailyLimitMinutes;
+    private int dailyLimitMinutes;
     
     [ObservableProperty]
-    private int _weeklyLimitMinutes;
+    private int weeklyLimitMinutes;
     
     [ObservableProperty]
-    private bool _isEnabled;
+    private bool isEnabled;
     
     [ObservableProperty]
-    private int _warningThresholdPercent;
+    private int warningThresholdPercent;
     
     public string DailyLimit => DailyLimitMinutes > 0 
         ? $"{DailyLimitMinutes / 60}h {DailyLimitMinutes % 60}m" 

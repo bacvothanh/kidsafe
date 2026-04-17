@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using KidSafe.WPF.Domain.Interfaces;
 using Serilog;
+using AppEntity = KidSafe.WPF.Domain.Entities.App;
 
 namespace KidSafe.WPF.ViewModels;
 
@@ -15,25 +16,25 @@ public partial class UsageHistoryViewModel : ViewModelBase
     private readonly IAppRepository _appRepository;
     
     [ObservableProperty]
-    private ObservableCollection<UsageSessionDisplay> _sessions = new();
+    private ObservableCollection<UsageSessionDisplay> sessions = new();
     
     [ObservableProperty]
-    private ObservableCollection<AppDisplay> _availableApps = new();
+    private ObservableCollection<AppDisplay> availableApps = new();
     
     [ObservableProperty]
-    private DateTime _startDate = DateTime.Today.AddDays(-7);
+    private DateTime startDate = DateTime.Today.AddDays(-7);
     
     [ObservableProperty]
-    private DateTime _endDate = DateTime.Today.AddDays(1);
+    private DateTime endDate = DateTime.Today.AddDays(1);
     
     [ObservableProperty]
-    private int? _selectedAppId;
+    private int? selectedAppId;
     
     [ObservableProperty]
-    private int _totalMinutes;
+    private int totalMinutes;
     
     [ObservableProperty]
-    private int _totalSessions;
+    private int totalSessions;
 
     public UsageHistoryViewModel(
         IUsageTrackerService usageTracker,

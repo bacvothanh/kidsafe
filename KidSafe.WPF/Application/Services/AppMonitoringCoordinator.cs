@@ -1,6 +1,7 @@
 using KidSafe.WPF.Domain.Interfaces;
 using Microsoft.Extensions.Hosting;
 using Serilog;
+using AppEntity = KidSafe.WPF.Domain.Entities.App;
 
 namespace KidSafe.WPF.Application.Services;
 
@@ -86,7 +87,7 @@ public class AppMonitoringCoordinator : BackgroundService
             if (app == null)
             {
                 // Auto-add new apps as monitored and allowed by default
-                app = await _appRepository.AddAsync(new Domain.Entities.App
+                app = await _appRepository.AddAsync(new AppEntity
                 {
                     Name = e.Process.ProcessName,
                     ProcessName = e.Process.ProcessName,

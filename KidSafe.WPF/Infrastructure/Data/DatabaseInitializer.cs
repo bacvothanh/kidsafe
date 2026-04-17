@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Serilog;
+using System.IO;
 
 namespace KidSafe.WPF.Infrastructure.Data;
 

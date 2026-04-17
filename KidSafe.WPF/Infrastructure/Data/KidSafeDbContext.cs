@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using KidSafe.WPF.Domain.Entities;
+using AppEntity = KidSafe.WPF.Domain.Entities.App;
 
 namespace KidSafe.WPF.Infrastructure.Data;
 
@@ -12,7 +13,7 @@ public class KidSafeDbContext : DbContext
     {
     }
 
-    public DbSet<App> Apps { get; set; }
+    public DbSet<AppEntity> Apps { get; set; }
     public DbSet<UsageSession> UsageSessions { get; set; }
     public DbSet<AppRule> AppRules { get; set; }
     public DbSet<AppSettings> AppSettings { get; set; }
@@ -22,7 +23,7 @@ public class KidSafeDbContext : DbContext
         base.OnModelCreating(modelBuilder);
 
         // App configuration
-        modelBuilder.Entity<App>(entity =>
+        modelBuilder.Entity<AppEntity>(entity =>
         {
             entity.HasKey(e => e.Id);
             entity.Property(e => e.Name).IsRequired().HasMaxLength(200);

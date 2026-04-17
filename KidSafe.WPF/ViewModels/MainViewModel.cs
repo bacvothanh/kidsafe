@@ -9,10 +9,10 @@ namespace KidSafe.WPF.ViewModels;
 public partial class MainViewModel : ViewModelBase
 {
     [ObservableProperty]
-    private ViewModelBase? _currentViewModel;
+    private ViewModelBase? currentViewModel;
     
     [ObservableProperty]
-    private string _title = "KidSafe - Parental Control";
+    private string title = "KidSafe - Parental Control";
 
     public DashboardViewModel DashboardViewModel { get; }
     public AppManagementViewModel AppManagementViewModel { get; }

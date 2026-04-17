@@ -1,9 +1,9 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using KidSafe.WPF.Domain.Entities;
 using KidSafe.WPF.Domain.Interfaces;
 using Serilog;
+using AppEntity = KidSafe.WPF.Domain.Entities.App;
 
 namespace KidSafe.WPF.ViewModels;
 
@@ -15,16 +15,16 @@ public partial class AppManagementViewModel : ViewModelBase
     private readonly IAppRepository _appRepository;
     
     [ObservableProperty]
-    private ObservableCollection<AppDisplay> _apps = new();
+    private ObservableCollection<AppDisplay> apps = new();
     
     [ObservableProperty]
-    private AppDisplay? _selectedApp;
+    private AppDisplay? selectedApp;
     
     [ObservableProperty]
-    private string _newAppName = string.Empty;
+    private string newAppName = string.Empty;
     
     [ObservableProperty]
-    private string _newAppProcessName = string.Empty;
+    private string newAppProcessName = string.Empty;
 
     public AppManagementViewModel(IAppRepository appRepository)
     {
@@ -80,7 +80,7 @@ public partial class AppManagementViewModel : ViewModelBase
             IsBusy = true;
             ErrorMessage = null;
 
-            var app = new App
+            var app = new AppEntity
             {
                 Name = NewAppName,
                 ProcessName = NewAppProcessName,
@@ -183,19 +183,19 @@ public partial class AppDisplay : ObservableObject
     public int Id { get; set; }
     
     [ObservableProperty]
-    private string _name = string.Empty;
+    private string name = string.Empty;
     
     [ObservableProperty]
-    private string _processName = string.Empty;
+    private string processName = string.Empty;
     
     [ObservableProperty]
-    private bool _isAllowed;
+    private bool isAllowed;
     
     [ObservableProperty]
-    private bool _isMonitored;
+    private bool isMonitored;
     
     [ObservableProperty]
-    private string _executablePath = string.Empty;
+    private string executablePath = string.Empty;
     
     public string Status => IsAllowed ? "Allowed" : "Blocked";
     public string MonitorStatus => IsMonitored ? "Monitored" : "Not Monitored";

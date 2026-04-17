@@ -8,8 +8,8 @@ namespace KidSafe.WPF.ViewModels;
 public abstract partial class ViewModelBase : ObservableObject
 {
     [ObservableProperty]
-    private bool _isBusy;
+    private bool isBusy;
 
     [ObservableProperty]
-    private string? _errorMessage;
+    private string? errorMessage;
 }
